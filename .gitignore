@@ -1,0 +1,20 @@
+# runtime state и секреты
+state/
+*_diag/
+_diag/
+ca/
+*.crt
+*.key
+*.pem
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# pytest coverage
+.coverage
+htmlcov/
+
+# Windows
+Thumbs.db
+Desktop.ini
