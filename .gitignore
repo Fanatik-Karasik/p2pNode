@@ -1,19 +1,28 @@
-# runtime state и секреты
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime state и секреты (ТЗ раздел 22)
 state/
-*_diag/
+data/
 _diag/
+*_diag/
 ca/
-*.crt
 *.key
+*.crt
 *.pem
+
+# Экспериментальные артефакты
+*.pcap
+*.log
 
 # IDE
 .vscode/settings.json
 .idea/
-
-# pytest coverage
-.coverage
-htmlcov/
 
 # Windows
 Thumbs.db
