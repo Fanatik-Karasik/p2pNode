@@ -1,0 +1,189 @@
+x-node-template: &node-template
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: p2p-coursework:latest
+  restart: unless-stopped
+  networks:
+    - p2p-net
+  volumes:
+    - node_data:/data
+  healthcheck:
+    test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9000), 2).close()"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+    start_period: 10s
+
+services:
+  node-01:
+    <<: *node-template
+    container_name: p2p-node-01
+    command: ["--name", "node-01", "--port", "9000", "--advertise-host", "node-01"]
+    volumes:
+      - node-01-data:/data
+    ports:
+      - "9001:9000"
+
+  node-02:
+    <<: *node-template
+    container_name: p2p-node-02
+    command: ["--name", "node-02", "--port", "9000", "--advertise-host", "node-02",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-02-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9002:9000"
+
+  # ... node-03 ... node-12 по тому же шаблону
+  node-03:
+    <<: *node-template
+    container_name: p2p-node-03
+    command: ["--name", "node-03", "--port", "9000", "--advertise-host", "node-03",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-03-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9003:9000"
+
+  node-04:
+    <<: *node-template
+    container_name: p2p-node-04
+    command: ["--name", "node-04", "--port", "9000", "--advertise-host", "node-04",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-04-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9004:9000"
+
+  node-05:
+    <<: *node-template
+    container_name: p2p-node-05
+    command: ["--name", "node-05", "--port", "9000", "--advertise-host", "node-05",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-05-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9005:9000"
+
+  node-06:
+    <<: *node-template
+    container_name: p2p-node-06
+    command: ["--name", "node-06", "--port", "9000", "--advertise-host", "node-06",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-06-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9006:9000"
+
+  node-07:
+    <<: *node-template
+    container_name: p2p-node-07
+    command: ["--name", "node-07", "--port", "9000", "--advertise-host", "node-07",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-07-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9007:9000"
+
+  node-08:
+    <<: *node-template
+    container_name: p2p-node-08
+    command: ["--name", "node-08", "--port", "9000", "--advertise-host", "node-08",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-08-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9008:9000"
+
+  node-09:
+    <<: *node-template
+    container_name: p2p-node-09
+    command: ["--name", "node-09", "--port", "9000", "--advertise-host", "node-09",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-09-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9009:9000"
+
+  node-10:
+    <<: *node-template
+    container_name: p2p-node-10
+    command: ["--name", "node-10", "--port", "9000", "--advertise-host", "node-10",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-10-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9010:9000"
+
+  node-11:
+    <<: *node-template
+    container_name: p2p-node-11
+    command: ["--name", "node-11", "--port", "9000", "--advertise-host", "node-11",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-11-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9011:9000"
+
+  node-12:
+    <<: *node-template
+    container_name: p2p-node-12
+    command: ["--name", "node-12", "--port", "9000", "--advertise-host", "node-12",
+              "--join", "node-01:9000"]
+    volumes:
+      - node-12-data:/data
+    depends_on:
+      node-01:
+        condition: service_healthy
+    ports:
+      - "9012:9000"
+
+networks:
+  p2p-net:
+    driver: bridge
+
+volumes:
+  node_data:
+  node-01-data:
+  node-02-data:
+  node-03-data:
+  node-04-data:
+  node-05-data:
+  node-06-data:
+  node-07-data:
+  node-08-data:
+  node-09-data:
+  node-10-data:
+  node-11-data:
+  node-12-data:

@@ -514,11 +514,34 @@ class Node:
             except Exception:
                 pass
 
-    async def lookup_node(self, target: bytes) -> list[Contact]:
-        """Итеративный Kademlia-lookup с ALPHA параллельных RPC."""
+    async def lookup_node(
+        self, target: bytes, with_metrics: bool = False,
+    ):
+        """Итеративный Kademlia-lookup с ALPHA параллельных RPC.
+
+        Если with_metrics=True, возвращает (shortlist, LookupMetrics).
+        """
+        metrics = None
+        if with_metrics:
+            import uuid as _uuid
+            from ..experiment.metrics import LookupMetrics
+            target_absent = target not in {
+                c.node_id
+                for b in self.routing_table._buckets
+                for c in b.get_contacts()
+            }
+            metrics = LookupMetrics(
+                lookup_id=str(_uuid.uuid4()),
+                initiator_node_id=self.identity.node_id,
+                target_node_id=target,
+                target_absent_before=target_absent,
+                started_at=time.monotonic(),
+            )
+
         shortlist = self.routing_table.closest(target, self.k)
         seen: set[bytes] = {c.node_id for c in shortlist}
         contacted: set[bytes] = set()
+        found_target = any(c.node_id == target for c in shortlist)
 
         while True:
             candidates = [
@@ -527,6 +550,9 @@ class Node:
             if not candidates:
                 break
 
+            if metrics is not None:
+                metrics.iterations += 1
+
             results = await asyncio.gather(
                 *(self.find_node(c, target) for c in candidates),
                 return_exceptions=True,
@@ -534,13 +560,25 @@ class Node:
 
             for cand, res in zip(candidates, results):
                 contacted.add(cand.node_id)
+                if metrics is not None:
+                    metrics.rpc_count += 1
+                    metrics.contacted_nodes.append(cand.node_id)
+                    if cand.node_id == target:
+                        found_target = True
                 if isinstance(res, Exception):
+                    if metrics is not None:
+                        if isinstance(res, asyncio.TimeoutError):
+                            metrics.timeouts += 1
+                        else:
+                            metrics.errors += 1
                     log.debug(
                         "lookup rpc to %s failed: %s",
                         cand.node_id.hex()[:8], res,
                     )
                     continue
                 for new_contact in res:
+                    if new_contact.node_id == target:
+                        found_target = True
                     if (
                         new_contact.node_id not in seen
                         and new_contact.node_id != self.identity.node_id
@@ -551,6 +589,15 @@ class Node:
             shortlist.sort(key=lambda c: xor_distance(target, c.node_id))
             shortlist = shortlist[: self.k]
 
+        if metrics is not None:
+            metrics.found = found_target or any(
+                c.node_id == target for c in shortlist
+            )
+            metrics.finished_at = time.monotonic()
+            metrics.duration_ms = (
+                metrics.finished_at - metrics.started_at
+            ) * 1000
+            return shortlist, metrics
         return shortlist
     
     async def put_record(

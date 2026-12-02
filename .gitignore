@@ -27,3 +27,6 @@ ca/
 # Windows
 Thumbs.db
 Desktop.ini
+
+experiment_output/
+demo_state/

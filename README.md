@@ -26,45 +26,6 @@ python -m pytest -q
 docker info | Select-String "Server Version"
 docker run --rm hello-world
 ```
-# Структура проекта
-
-src/p2p/
-├── identity.py                 # Ed25519 identity, NodeID = SHA-256(pubkey)
-├── transport/
-│   └── frame.py                # 24-байтный заголовок, потоковый FrameDecoder
-├── dht/
-│   ├── contact.py              # Contact (node_id, pubkey, addresses)
-│   ├── k_bucket.py             # KBucket (LRU, capacity=k)
-│   ├── routing_table.py        # 256 бакетов, XOR-метрика
-│   ├── xor.py                  # xor_distance, bucket_index
-│   ├── record.py               # NodeRecord + Ed25519 подпись + validate
-│   ├── storage.py              # DHTStorage (TTL, rollback защита)
-│   ├── protocol.py             # MessagePack сериализация
-│   └── node.py                 # Node: RPC, lookup, store, tunnels
-├── security/
-│   ├── certs.py                # CA, self-signed, CA-signed сертификаты
-│   ├── tls.py                  # TLS 1.3 контексты, extract_peer_node_id
-│   ├── replay.py               # ReplayCache (peer, request_id)
-│   └── e2e.py                  # X25519 + HKDF + AES-256-GCM
-└── tunnel/
-    └── types.py                # TunnelState, TunnelHop, TunnelStats
-
-tests/
-├── test_frame.py               # 8 тестов
-├── test_identity.py            # 5 тестов
-├── test_xor.py                 # 4 теста
-├── test_k_bucket.py            # 5 тестов
-├── test_routing_table.py       # 4 теста
-├── test_record.py              # 8 тестов
-├── test_storage.py             # 7 тестов
-├── test_security.py            # 10 тестов (TLS-контексты, replay)
-├── test_e2e.py                 # 12 тестов (handshake, AEAD, replay)
-├── test_integration_lookup.py  # 2 теста
-├── test_integration_store.py   # 3 теста
-├── test_integration_tls.py     # 7 тестов
-├── test_integration_tunnel.py  # 9 тестов
-└── helpers.py                  # start_tls_node, free_port, ensure_ca
-
 
 ## Спринт 1 — Транспорт и кадрирование
 
@@ -143,10 +104,81 @@ tests/
 |Отказ реле → автоперестроение | test_tunnel_recovers_after_relay_failure |
 
 
-## Спринт 6
-| Критерий ТЗ | Статус |
-|---|---|
+## Спринт 6 — Bootstrap-схемы, оркестратор, Docker
 
+### Bootstrap-схемы
+
+| Схема | Что делает | Уровень |
+|---|---|---|
+| `star` | Все узлы подключаются к первым `seed_count` (по умолчанию 1) | упрощённый |
+| `ring` | Узел `i` подключается к `(i−1) mod N` | упрощённый |
+| `tree` | Узел `i` подключается к `((i−1) // fanout)` | продвинутый |
+| `multi_seed` | Первые `seed_count` узлов — семена, остальные подключаются ко всем | продвинутый |
+
+### Оркестратор и метрики
+
+`src/p2p/experiment/orchestrator.py` поднимает N узлов с TLS 1.3 mTLS,
+применяет bootstrap-план, выполняет `refresh`, ждёт операционной
+сходимости (два последовательных раунда ≥95% успешных lookup и ≤10%
+изменения числа контактов), собирает контрольные lookup'ы с метриками
+и запускает сценарии отказов.
+
+`src/p2p/experiment/metrics.py` определяет три структуры:
+
+- `LookupMetrics` — для каждого lookup: инициатор, цель, был ли target
+  absent-before, число RPC, итераций, таймаутов, длительность, список
+  опрошенных узлов (раздел 10.2 ТЗ);
+- `ConvergenceRound` — успешность и число контактов по раундам;
+- `NetworkSnapshot` — снимок всех routing table с методом
+  `nondegenerate_check()`, который возвращает вердикт по каждому из
+  шести критериев раздела 6 ТЗ.
+
+### Проверка невырожденности DHT
+
+`NetworkSnapshot.nondegenerate_check()` возвращает словарь с полями:
+
+| Поле | Что проверяет |
+|---|---|
+| `pct_below_n_minus_1` | Доля узлов с таблицей `< N−1` контактов (критерий ≥80%) |
+| `nodes_below_n_minus_1` | Абсолютное число таких узлов |
+| `absent_before_lookups` | Lookup'ов, где цель отсутствовала у инициатора (критерий ≥30) |
+| `lookups_with_intermediate` | Из них — прошедших через промежуточный узел |
+| `criteria_80pct_below_n_minus_1` | Итоговый вердикт по 80% |
+| `criteria_30_absent_lookups` | Итоговый вердикт по 30 lookup'ам |
+| `criteria_all_have_intermediate` | Все absent-before lookup'ы использовали ≥1 промежуточный узел |
+
+Дополнительно `Orchestrator._check_bootstrap_offline()` останавливает
+bootstrap-узел и проверяет, что ранее присоединившиеся узлы продолжают
+выполнять `FIND_NODE`.
+
+### Сценарии отказов
+
+- `_test_holder_failure` — публикует запись владельца, находит хранителей,
+  останавливает одного, читает запись с не-хранителя. Результат —
+  `HolderFailureResult` с флагом `find_value_success`.
+- `_test_relay_failure` — строит туннель, отправляет сообщение, убивает
+  первое реле, вызывает `send_reliable`, проверяет, что новый путь не
+  содержит мёртвый узел и данные доходят. Результат —
+  `RelayFailureResult` с `recovery_success` и `delivery_verified`.
+
+|Критерий ТЗ | Статус
+|---|---|
+|Bootstrap-схемы star и ring (упрощённый уровень) | bootstrap.star, bootstrap.ring|
+|Bootstrap-схемы tree и multi_seed (продвинутый) | bootstrap.tree, bootstrap.multi_seed|
+|Рекомендуемый масштаб N = 12–15, K_BUCKET_SIZE = 3 | N=12, k=3|
+|Не менее 80% узлов имеют в таблице < N−1 контактов | 12/12 = 100%|
+|Контрольный набор ≥30 lookup'ов с целью, отсутствующей у инициатора | 30/30 absent-before|
+|Каждый absent-before lookup использует ≥1 промежуточный DHT-узел | 30/30 с промежуточным|
+|После отключения bootstrap-узла lookup продолжает работать | bootstrap_offline_ok = true|
+|Размеры таблиц, заполнение k-bucket, RPC и итерации сохраняются | NetworkSnapshot.bucket_fill, LookupMetrics|
+|Отключение хранителя и повторный FIND_VALUE | holder_failure.find_value_success = true|
+|Отключение активного релея и восстановление доставки | relay_failure.recovery_success = true|
+|Операционная сходимость: два раунда ≥95% успешных lookup | converged = true за 1.5 с|
+|Dockerfile + Compose для N=12 | 12 контейнеров Up (healthy)|
+|Отдельный identity-ключ у каждого узла | 12 уникальных NodeID из /data/identity|
+|Сырые CSV/JSON отдельно от графиков | result.json, summary.json, lookups.csv, convergence.csv|
+|Параметры вынесены в CLI, не требуют правки кода | --n, --k, --alpha, --r, --scheme, --seed, --runs|
+|Воспроизводимость: 5 независимых запусков на конфигурацию | --runs 5 + all_runs_summary.json|
 
 ## Спринт 7
 | Критерий ТЗ | Статус |
@@ -199,4 +231,34 @@ python scripts/node_cli.py C --port 9003 --join 127.0.0.1:9001
 
 [C]> state
 [C]> recv <tunnel_hex>
+```
+
+## Тест expirement
+
+```powershell
+    python scripts/run_experiment.py --n 12 --scheme star --runs 5
+    python scripts/run_experiment.py --n 12 --scheme ring --lookups 30
+    python scripts/run_experiment.py --n 12 --skip-failures
+```
+
+### Экспорт
+
+`src/p2p/experiment/export.py` создаёт в каталоге прогона:
+
+| Файл | Содержимое |
+|---|---|
+| `result.json` | Полный результат со всеми полями |
+| `summary.json` | Сводка для записки + `lookup_statistics` (min/max/median/mean, p95 при ≥20 наблюдениях) |
+| `lookups.csv` | По строке на lookup: id, initiator, target, absent_before, rpc, iterations, duration_ms, contacted_nodes |
+| `convergence.csv` | По строке на раунд сходимости |
+
+Все файлы создаются **всегда**, даже пустые (только с заголовком) — это
+требование воспроизводимости: `run_00/lookups.csv` существует всегда.
+
+### CLI
+
+`scripts/run_experiment.py` — запуск одного или нескольких прогонов:
+
+```powershell
+python scripts/run_experiment.py --n 12 --k 3 --scheme star --lookups 30 --runs 5 --output ./experiment_output
 ```

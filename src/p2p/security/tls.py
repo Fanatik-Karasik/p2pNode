@@ -48,17 +48,14 @@ def make_client_context(
     return ctx
 
 
-def extract_peer_node_id(ssl_obj) -> bytes:
-    """NodeID из публичного ключа в сертификате peer.
+def extract_peer_node_id(ssl_obj, verify_self_signed_cert: bool = False) -> bytes:
 
-    Цепочка уже проверена OpenSSL'ом (CERT_REQUIRED + CA), поэтому
-    повторная self-signed-проверка не нужна. Здесь только привязка
-    pubkey → NodeID.
-    """
     der = ssl_obj.getpeercert(binary_form=True)
     if not der:
         raise ValueError("peer did not present a certificate")
     cert = x509.load_der_x509_certificate(der)
+    if verify_self_signed_cert:
+        verify_self_signed(cert)
     pubkey = cert.public_key()
     if not isinstance(pubkey, Ed25519PublicKey):
         raise ValueError("peer certificate key is not Ed25519")
