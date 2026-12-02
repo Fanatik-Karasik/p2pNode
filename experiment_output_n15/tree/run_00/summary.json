@@ -1,0 +1,77 @@
+{
+  "n": 15,
+  "k": 3,
+  "scheme": "tree",
+  "converged": false,
+  "convergence_time_sec": 5.316,
+  "nondegenerate": {
+    "total_nodes": 15,
+    "nodes_below_n_minus_1": 15,
+    "pct_below_n_minus_1": 1.0,
+    "criteria_80pct_below_n_minus_1": true,
+    "total_lookups": 30,
+    "absent_before_lookups": 30,
+    "criteria_30_absent_lookups": true,
+    "lookups_with_intermediate": 30,
+    "criteria_all_have_intermediate": true,
+    "lookup_success_rate": 0.4
+  },
+  "bootstrap_offline_ok": true,
+  "holder_failure": {
+    "key_hex": "d0961ce958955c39e5cb58476be80d86e1d5e0508a43dc8e7d98bd44580469bb",
+    "holders": [
+      "c567230fde58d4efe559263cc2e2c62ec261a5b4e5f091c25d723dc688a24692",
+      "d9e7ef00b1bcfe85bc9d255b594f5ada64f6617100a22f43164f1c5cc06180bf",
+      "d868433bd6e800307d44d053f038a1e565e0f4bdff082b5025cb405a81283ee7"
+    ],
+    "victim": "d9e7ef00b1bcfe85bc9d255b594f5ada64f6617100a22f43164f1c5cc06180bf",
+    "find_value_success": true,
+    "duration_ms": 2026.831
+  },
+  "relay_failure": {
+    "old_tunnel_id": "c21291794771e3792f433740036c9d0d",
+    "old_path": [
+      "50772ed90783dc1b1b164cf1a1e8eca739d02114f5ab516ee1360e2188469e0a",
+      "9552a6641016fcceee10f750dbcfb7d7b985c29d82f7d31a5f357716d8cbc230",
+      "aeafae377c5b6ce897d3da79dba6d28cbdcf5680416e03f3f413c75fda32edf8",
+      "8865c04cbb3fb8ae1624dfdaad7184ec38be070aad9138e08c2251fbe8f1987c"
+    ],
+    "victim_relay": "9552a6641016fcceee10f750dbcfb7d7b985c29d82f7d31a5f357716d8cbc230",
+    "recovery_success": false,
+    "new_tunnel_id": null,
+    "new_path": null,
+    "recovery_duration_ms": 4100.236,
+    "delivery_verified": false
+  },
+  "errors": [],
+  "lookup_statistics": {
+    "count": 30,
+    "success_rate": 0.4,
+    "target_absent_rate": 1.0,
+    "with_intermediate_rate": 1.0,
+    "duration_ms": {
+      "count": 30,
+      "min": 11.288,
+      "max": 57.701,
+      "median": 19.77,
+      "mean": 26.549,
+      "p95": 52.971
+    },
+    "rpc_count": {
+      "count": 30,
+      "min": 3.0,
+      "max": 6.0,
+      "median": 3.5,
+      "mean": 3.733,
+      "p95": 6.0
+    },
+    "iterations": {
+      "count": 30,
+      "min": 1.0,
+      "max": 2.0,
+      "median": 1.5,
+      "mean": 1.5,
+      "p95": 2.0
+    }
+  }
+}

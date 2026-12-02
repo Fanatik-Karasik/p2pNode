@@ -1,0 +1,82 @@
+{
+  "n": 15,
+  "k": 3,
+  "scheme": "tree",
+  "converged": true,
+  "convergence_time_sec": 0.636,
+  "nondegenerate": {
+    "total_nodes": 15,
+    "nodes_below_n_minus_1": 15,
+    "pct_below_n_minus_1": 1.0,
+    "criteria_80pct_below_n_minus_1": true,
+    "total_lookups": 30,
+    "absent_before_lookups": 30,
+    "criteria_30_absent_lookups": true,
+    "lookups_with_intermediate": 30,
+    "criteria_all_have_intermediate": true,
+    "lookup_success_rate": 1.0
+  },
+  "bootstrap_offline_ok": true,
+  "holder_failure": {
+    "key_hex": "50f68336dd6cfb6611b44a3e9c4cc25f91ebbc39fcb52cc27f7f31a30dbeb6da",
+    "holders": [
+      "4acd9aef76c150da762ebf5c84e6f9e3ff2305cb8f7de9448b43e72f59b3e2c0",
+      "7f7a74f8e7810a94bcf5db6daba66a8341b7b378d7b752b0ad56c3432aecf774",
+      "5e71321dfce2ebd7810f1e651c911d764cbb3072656334690714788678604317"
+    ],
+    "victim": "4acd9aef76c150da762ebf5c84e6f9e3ff2305cb8f7de9448b43e72f59b3e2c0",
+    "find_value_success": true,
+    "duration_ms": 2041.371
+  },
+  "relay_failure": {
+    "old_tunnel_id": "499fa43ec3c85dd17af8b2f0255aff8a",
+    "old_path": [
+      "26b941e6ebc1c327c0f31a1d27aa0b37032e24daac7c1e366af6dfd6fc6628eb",
+      "bd11ec695d127558fc9de4cb9254e197660f130d4879bbd05610468cca7e96cb",
+      "ac89eb9f05c0377aa59e9d621cfaa55586cf405af51a7f10dfa48cc834a7f0d3",
+      "b43e1b4b997c8777a13e1c6dbeee30a79a83cd883574612e70ba599b5e43196c"
+    ],
+    "victim_relay": "bd11ec695d127558fc9de4cb9254e197660f130d4879bbd05610468cca7e96cb",
+    "recovery_success": true,
+    "new_tunnel_id": "01636ee78a3be27114b23ffd1fe8e607",
+    "new_path": [
+      "26b941e6ebc1c327c0f31a1d27aa0b37032e24daac7c1e366af6dfd6fc6628eb",
+      "ac89eb9f05c0377aa59e9d621cfaa55586cf405af51a7f10dfa48cc834a7f0d3",
+      "3d61a9c5d0ce343ddd5a3c5ee7bed51bfc8ab635aea882ea5dbbf0cffc76d391",
+      "b43e1b4b997c8777a13e1c6dbeee30a79a83cd883574612e70ba599b5e43196c"
+    ],
+    "recovery_duration_ms": 3120.161,
+    "delivery_verified": true
+  },
+  "errors": [],
+  "lookup_statistics": {
+    "count": 30,
+    "success_rate": 1.0,
+    "target_absent_rate": 1.0,
+    "with_intermediate_rate": 1.0,
+    "duration_ms": {
+      "count": 30,
+      "min": 23.233,
+      "max": 77.045,
+      "median": 41.22,
+      "mean": 42.76,
+      "p95": 64.404
+    },
+    "rpc_count": {
+      "count": 30,
+      "min": 4.0,
+      "max": 7.0,
+      "median": 5.0,
+      "mean": 5.1,
+      "p95": 7.0
+    },
+    "iterations": {
+      "count": 30,
+      "min": 2.0,
+      "max": 3.0,
+      "median": 2.0,
+      "mean": 2.067,
+      "p95": 3.0
+    }
+  }
+}

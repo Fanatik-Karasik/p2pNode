@@ -1,0 +1,6 @@
+round_index,total_lookups,successful_lookups,success_rate,total_contacts_in_tables,timestamp
+0,5,5,1.0,99,5213.435
+1,5,5,1.0,109,5214.01
+2,5,4,0.8,113,5214.532
+3,5,5,1.0,115,5215.065
+4,5,5,1.0,121,5215.654

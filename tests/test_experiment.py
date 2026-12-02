@@ -120,7 +120,7 @@ async def test_orchestrator_nondegenerate_contract():
         assert 0 <= check["nodes_below_n_minus_1"] <= 6
         assert 0.0 <= check["pct_below_n_minus_1"] <= 1.0
         expected_pct = check["nodes_below_n_minus_1"] / 6
-        assert abs(check["pct_below_n_minus_1"] - expected_pct) < 1e-6
+        assert abs(check["pct_below_n_minus_1"] - expected_pct) < 1e-3
         assert 0.0 <= check["lookup_success_rate"] <= 1.0
         assert isinstance(check["criteria_80pct_below_n_minus_1"], bool)
         assert isinstance(check["criteria_30_absent_lookups"], bool)

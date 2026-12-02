@@ -1,0 +1,1090 @@
+{
+  "star": [
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "star",
+      "converged": true,
+      "convergence_time_sec": 0.567,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "a67806fef8121baf130f544e5bc6692bd00eb48db05319427ea2a55f3b32cc19",
+        "holders": [
+          "b5a588103e11ad561bb6db31440a8bf42af444f87d5af8d50b1b612a939ccf9b",
+          "a0696c47b37e85781d9a414ecdd03879cd15fd371d965242c1a566fe4ab53d95",
+          "a661a149fad4f54f9c17958fbe9521492deec6313360d9a1962a2349661aa6a7"
+        ],
+        "victim": "a0696c47b37e85781d9a414ecdd03879cd15fd371d965242c1a566fe4ab53d95",
+        "find_value_success": true,
+        "duration_ms": 4046.227
+      },
+      "relay_failure": {
+        "old_tunnel_id": "c0d26ab927028715d381d9c2af4ee12a",
+        "old_path": [
+          "d2ead0f9a1249ca634b8de2748a355fa4641db00adb2fffd1de30ef2b106690f",
+          "fd0f632942ce06584c7c349293c13eabb850255282e95380cef49ee5540e2561",
+          "d325ca2a149300752a8d1bccc5408ebdae91b8a483279ad72251914fcf0d137b",
+          "e1560e33f7d277993c596afc1d0b6d1ec4a72c7d43b3d68c26621e9a885dfda8"
+        ],
+        "victim_relay": "fd0f632942ce06584c7c349293c13eabb850255282e95380cef49ee5540e2561",
+        "recovery_success": true,
+        "new_tunnel_id": "162c924df17f9be1c9e167595f2357f2",
+        "new_path": [
+          "d2ead0f9a1249ca634b8de2748a355fa4641db00adb2fffd1de30ef2b106690f",
+          "d325ca2a149300752a8d1bccc5408ebdae91b8a483279ad72251914fcf0d137b",
+          "b5a588103e11ad561bb6db31440a8bf42af444f87d5af8d50b1b612a939ccf9b",
+          "e1560e33f7d277993c596afc1d0b6d1ec4a72c7d43b3d68c26621e9a885dfda8"
+        ],
+        "recovery_duration_ms": 5097.663,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 0,
+      "wall_time_sec": 29.936
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "star",
+      "converged": true,
+      "convergence_time_sec": 1.3,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "4ff81c1d0ea0d5fd792c4a10d6e584c22ac57a73c2d09e182911437a7e9575f5",
+        "holders": [
+          "72fe75bebe5117cf9aba408252d81a014431d4929edb122c6db0b6746438313d",
+          "66bacfb1905163a7283729adb691bd90758d214ab90a844b7234351819d05ba3",
+          "4703b1c254ae2bea1a1e5fb57c3314d3c44ea9de8c59fb96c7f1c7975a01be75"
+        ],
+        "victim": "66bacfb1905163a7283729adb691bd90758d214ab90a844b7234351819d05ba3",
+        "find_value_success": true,
+        "duration_ms": 9.516
+      },
+      "relay_failure": {
+        "old_tunnel_id": "acfd5fb03316482c556c89f84ba1da19",
+        "old_path": [
+          "3e7f1e4635fd4c65a0acbe809d02aec9d982fdecc819f2ef1e63e96f3997e2ff",
+          "be634b35ce0d7ba8da8590c4f748eb0439264111bcbc3b10cc45cb03834a3db7",
+          "b6ed5d57bdc50f79e6449629997cf8e5413a37c9feb9369e79ac315677c8e789",
+          "bbefbda6c0782d4f4298910fecd60e89a8b9a197ecba7fa357de481412eef373"
+        ],
+        "victim_relay": "be634b35ce0d7ba8da8590c4f748eb0439264111bcbc3b10cc45cb03834a3db7",
+        "recovery_success": true,
+        "new_tunnel_id": "fecaa599487302ead15b7e34e2599847",
+        "new_path": [
+          "3e7f1e4635fd4c65a0acbe809d02aec9d982fdecc819f2ef1e63e96f3997e2ff",
+          "b6ed5d57bdc50f79e6449629997cf8e5413a37c9feb9369e79ac315677c8e789",
+          "c2993459e2b4ba3d97517304743d38372467a01214dcb01345dd43c971af189b",
+          "bbefbda6c0782d4f4298910fecd60e89a8b9a197ecba7fa357de481412eef373"
+        ],
+        "recovery_duration_ms": 5078.795,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 1,
+      "wall_time_sec": 28.197
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "star",
+      "converged": true,
+      "convergence_time_sec": 1.775,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "782989a0a63e31e7faff684433e16c0e5db25c1d82442f086fd45987d4f50820",
+        "holders": [
+          "3b44ae37211844bf8652db15015ce80d068b54da3d4ce84b5c13311a73b1c5d0",
+          "760b8ffe83c40f5a3f2bed05dfa7b1442cd224ea9c2786ec7f73c3f7e772cc5b",
+          "385139809d6ca8080545241e88cda9d644d491e46f74e960eb7886f2e0e31085"
+        ],
+        "victim": "760b8ffe83c40f5a3f2bed05dfa7b1442cd224ea9c2786ec7f73c3f7e772cc5b",
+        "find_value_success": true,
+        "duration_ms": 9.041
+      },
+      "relay_failure": {
+        "old_tunnel_id": "f9788a80ef9823ecb4279bcd32b745bf",
+        "old_path": [
+          "12392fae042474b20a752bb32dc4ccd12c20cad92717338d0c0c961cd677e3e7",
+          "225dd46557127f3a0da3e89b0c14c4e92dc05dcdecfecbf033615ba808c8e499",
+          "29556e8f75793b7bc0102d5a98c0df10cc691d19c2658737bd85a11b6eea09f1",
+          "055e9aaada939fab016202c171948942f170ef00cc8f72c78ece259f123e32b0"
+        ],
+        "victim_relay": "225dd46557127f3a0da3e89b0c14c4e92dc05dcdecfecbf033615ba808c8e499",
+        "recovery_success": true,
+        "new_tunnel_id": "08fd063c2c5a3d284d9bd85e5b658297",
+        "new_path": [
+          "12392fae042474b20a752bb32dc4ccd12c20cad92717338d0c0c961cd677e3e7",
+          "29556e8f75793b7bc0102d5a98c0df10cc691d19c2658737bd85a11b6eea09f1",
+          "346d579a41010b59cd94f0f93b0e8ca6fc764c464cc32c1ca4e9e3968be80888",
+          "055e9aaada939fab016202c171948942f170ef00cc8f72c78ece259f123e32b0"
+        ],
+        "recovery_duration_ms": 5094.069,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 2,
+      "wall_time_sec": 14.742
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "star",
+      "converged": true,
+      "convergence_time_sec": 2.891,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "fdf8847ab8508cc174af6e45dfba51154ce327799cded1b40f1939b85ac58471",
+        "holders": [
+          "ecdf8879d6f458507f5e0e77c094cc4d4c40a006064404fc3f078d1515b4cf87",
+          "da2561e68564365d3ab7a834ca689528aab01c4529b9b31ac94538af61016e0e",
+          "ed1f153f885d6c64a9f0357af2824b2d31923ff3a89b7b4e4d76ddfd9572a43d"
+        ],
+        "victim": "ed1f153f885d6c64a9f0357af2824b2d31923ff3a89b7b4e4d76ddfd9572a43d",
+        "find_value_success": true,
+        "duration_ms": 2035.947
+      },
+      "relay_failure": {
+        "old_tunnel_id": "c0d690312dfa33da26f4c4809e5da494",
+        "old_path": [
+          "260a39dae727c65eedcc03991cba87492b5e4854cdcfb172298129528ead2fa2",
+          "b759edbbfe4fa3294a9c7b3bb2a71ced24fc16d2ca1fd984b5335bdec4a8d248",
+          "b19b2334d95e0e3eca775b4f88344511dfb79b17a20cf03b7cfb8aaf121a06ed",
+          "bcd77deb82f420b054ba588ac056a1531245bfd021c05c4db6e07ef2462481b3"
+        ],
+        "victim_relay": "b759edbbfe4fa3294a9c7b3bb2a71ced24fc16d2ca1fd984b5335bdec4a8d248",
+        "recovery_success": true,
+        "new_tunnel_id": "a48490952e1aa5892ad1206d0404d0de",
+        "new_path": [
+          "260a39dae727c65eedcc03991cba87492b5e4854cdcfb172298129528ead2fa2",
+          "b19b2334d95e0e3eca775b4f88344511dfb79b17a20cf03b7cfb8aaf121a06ed",
+          "14b60de10f1b30c3a859308da84105c76cf364ae6025551ea22f415ccb9d90af",
+          "bcd77deb82f420b054ba588ac056a1531245bfd021c05c4db6e07ef2462481b3"
+        ],
+        "recovery_duration_ms": 9167.542,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 3,
+      "wall_time_sec": 31.005
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "star",
+      "converged": true,
+      "convergence_time_sec": 2.541,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "00ace3b822b05805587d0bdf09be3c6c0b4a93fabb7d01cbee6ad815e58044ab",
+        "holders": [
+          "08c0dfc32b65dceb1276979f55643a2cdfea52f148519eae087ecce29e6523e3",
+          "1ef636a885f49ad458e413099593831ebd2b5bfe8998950734d3f0b6e0698f2a",
+          "0dc3c13933dbe06eff6f227af4aa2afdd6716fcdbd9171988a6ff4ffba848ae5"
+        ],
+        "victim": "1ef636a885f49ad458e413099593831ebd2b5bfe8998950734d3f0b6e0698f2a",
+        "find_value_success": true,
+        "duration_ms": 8.458
+      },
+      "relay_failure": {
+        "old_tunnel_id": "4f0e110ee746a4a6d25ffb47d01424e8",
+        "old_path": [
+          "0dc3c13933dbe06eff6f227af4aa2afdd6716fcdbd9171988a6ff4ffba848ae5",
+          "08c0dfc32b65dceb1276979f55643a2cdfea52f148519eae087ecce29e6523e3",
+          "668112b3d184471b1f50e7a04e329b60e6e8c4fa263c246957f29131a0ecb88c",
+          "2b4efbcb53f6856bf6a72786d8b19d5e45b4ed4bfa6be0a7203a8eb24d7477ef"
+        ],
+        "victim_relay": "08c0dfc32b65dceb1276979f55643a2cdfea52f148519eae087ecce29e6523e3",
+        "recovery_success": true,
+        "new_tunnel_id": "8e17c69ad4ebb9c983a7ab4dab3cf40d",
+        "new_path": [
+          "0dc3c13933dbe06eff6f227af4aa2afdd6716fcdbd9171988a6ff4ffba848ae5",
+          "668112b3d184471b1f50e7a04e329b60e6e8c4fa263c246957f29131a0ecb88c",
+          "5af7a130072a5e15a2578562a97f53e3b19fb2f9854ab44203341ffe443b80a3",
+          "2b4efbcb53f6856bf6a72786d8b19d5e45b4ed4bfa6be0a7203a8eb24d7477ef"
+        ],
+        "recovery_duration_ms": 3053.948,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 4,
+      "wall_time_sec": 23.344
+    }
+  ],
+  "ring": [
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "ring",
+      "converged": true,
+      "convergence_time_sec": 1.661,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "0432372d61230fab979ea7ba69ceeec735accc72233702b60b97b1d2ebf69b02",
+        "holders": [
+          "0ba862c64902e983bfa452f03c246357ec9239053c4dd0cfefdb6642fe5f52ce",
+          "012913650e2e78f1fa816174dd747609a610c38610d3379f7a810b38b51ac1b0",
+          "25762858b23e0c32bcf7feba6259162bc5dcadddc8c9914a83ec5fee5a629fcc"
+        ],
+        "victim": "0ba862c64902e983bfa452f03c246357ec9239053c4dd0cfefdb6642fe5f52ce",
+        "find_value_success": true,
+        "duration_ms": 9.31
+      },
+      "relay_failure": {
+        "old_tunnel_id": "3bf741cacbea9bddc5e150fc6843707e",
+        "old_path": [
+          "c32702a25e4827f2db7adb32b0428447e8debb615a0d7fd9ea334206e7dd9725",
+          "7f859fc1bcaed16799077cd75cbe75899146afa2d5dc326572eb7c87e8e66551",
+          "59db31eef277013cad3a4058a2b4c268a3ef08f037a4e8ee4b3017b776028563",
+          "662c0f0ea5fcb29a74ec026fdf2ffb2d36f9a14192a37007697016d4f9627839"
+        ],
+        "victim_relay": "7f859fc1bcaed16799077cd75cbe75899146afa2d5dc326572eb7c87e8e66551",
+        "recovery_success": true,
+        "new_tunnel_id": "b047c63307ce0c0489c2c6385d686f17",
+        "new_path": [
+          "c32702a25e4827f2db7adb32b0428447e8debb615a0d7fd9ea334206e7dd9725",
+          "59db31eef277013cad3a4058a2b4c268a3ef08f037a4e8ee4b3017b776028563",
+          "25762858b23e0c32bcf7feba6259162bc5dcadddc8c9914a83ec5fee5a629fcc",
+          "662c0f0ea5fcb29a74ec026fdf2ffb2d36f9a14192a37007697016d4f9627839"
+        ],
+        "recovery_duration_ms": 4093.259,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 0,
+      "wall_time_sec": 10.506
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "ring",
+      "converged": true,
+      "convergence_time_sec": 1.295,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "06e35962df7c47912239ec8cd4ccdf6470a9deede0a77accdb8b8f5764e41906",
+        "holders": [
+          "0472f02fe4f0812027ff3bcd46c332a52ac0728852344b58a1f5aead9020ca79",
+          "01c7410021759cb5db1e7e412ef74749a974377f745bf1a9dd8338b9f52fa4c4",
+          "016d1b2a5e92c80fdc1385bec6e2f2a6c7b765bd05ddf13708ff764955062bc0"
+        ],
+        "victim": "0472f02fe4f0812027ff3bcd46c332a52ac0728852344b58a1f5aead9020ca79",
+        "find_value_success": true,
+        "duration_ms": 2040.579
+      },
+      "relay_failure": {
+        "old_tunnel_id": "1ed1b5c34370d01effb46baa65707aa1",
+        "old_path": [
+          "8373d7c0a76c753b2494bee9266e5282bfbcf7c0448517f1e84bf6c48317e611",
+          "016d1b2a5e92c80fdc1385bec6e2f2a6c7b765bd05ddf13708ff764955062bc0",
+          "5ac66cf0153f5e47346c6ccb85d034668b2b5421e652722d671e5b7e4ec6874d",
+          "01c7410021759cb5db1e7e412ef74749a974377f745bf1a9dd8338b9f52fa4c4"
+        ],
+        "victim_relay": "016d1b2a5e92c80fdc1385bec6e2f2a6c7b765bd05ddf13708ff764955062bc0",
+        "recovery_success": true,
+        "new_tunnel_id": "76de066a7e4a28b290f1a041e4fb1d1a",
+        "new_path": [
+          "8373d7c0a76c753b2494bee9266e5282bfbcf7c0448517f1e84bf6c48317e611",
+          "5ac66cf0153f5e47346c6ccb85d034668b2b5421e652722d671e5b7e4ec6874d",
+          "a57da4330c5ea4dfdd8192a33a0f50ce01023270f0c22227b6450a536964a3b2",
+          "01c7410021759cb5db1e7e412ef74749a974377f745bf1a9dd8338b9f52fa4c4"
+        ],
+        "recovery_duration_ms": 9169.832,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 1,
+      "wall_time_sec": 22.223
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "ring",
+      "converged": true,
+      "convergence_time_sec": 0.464,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "5e70fdb31fe9d60af774d0659ac6e70a57912c90c1f678ff2181c851f9589fec",
+        "holders": [
+          "47a025457f28da8a16d727f0df2dbedbd5c57a8104b51660d746a930bd79cead",
+          "5d3a9e016230ba394c5746f8ec57e64500e267b293b7b5270a6ac109bf64c055",
+          "4f67f21edc30275249ff7db94053b27295f88c7308e9396ec1a1301c983e8f42"
+        ],
+        "victim": "5d3a9e016230ba394c5746f8ec57e64500e267b293b7b5270a6ac109bf64c055",
+        "find_value_success": true,
+        "duration_ms": 2042.893
+      },
+      "relay_failure": {
+        "old_tunnel_id": "f4257be33aa21169913c7482317b0cda",
+        "old_path": [
+          "8935f469970acb56dddf720e2a269da03eb054f74ee7d49a7cc71651062a9900",
+          "f31dcc502dc06e838ba4554f2b1d535c57445c0e1815dcb1f0877decbea931ea",
+          "eea9414c70ecb6002ac60c203dbaa5fe84ab284266fe778f3e2c31cf50ef100b",
+          "fd920f664c9ffaaf4bd53bb83ab95f75ae82b04492cf81838fa0f1a16efc2b28"
+        ],
+        "victim_relay": "f31dcc502dc06e838ba4554f2b1d535c57445c0e1815dcb1f0877decbea931ea",
+        "recovery_success": true,
+        "new_tunnel_id": "c3a1b73b21c66d596cb15ada6a048783",
+        "new_path": [
+          "8935f469970acb56dddf720e2a269da03eb054f74ee7d49a7cc71651062a9900",
+          "eea9414c70ecb6002ac60c203dbaa5fe84ab284266fe778f3e2c31cf50ef100b",
+          "e2a066232a384d8e267bbe00595f1765e687db3c878a3fc794d533fb7c1c744f",
+          "fd920f664c9ffaaf4bd53bb83ab95f75ae82b04492cf81838fa0f1a16efc2b28"
+        ],
+        "recovery_duration_ms": 3085.669,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 2,
+      "wall_time_sec": 8.131
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "ring",
+      "converged": true,
+      "convergence_time_sec": 0.521,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "df4c550ecacb98852159a225859d52ea4ee046a7e0843d3eec101e3eaf068144",
+        "holders": [
+          "c73c5a5490b7826103e19a8be89fe7798b49d75bfcaefa214966c30bde1e33af",
+          "d11b34484488f2830d25ea57761c213fb68096f6b2913ec01b03deb22882dd17",
+          "d93df664c85e04ee4b669e998a2bd19983fa2cfd478f564d3f9b6cfe0595cc5a"
+        ],
+        "victim": "c73c5a5490b7826103e19a8be89fe7798b49d75bfcaefa214966c30bde1e33af",
+        "find_value_success": true,
+        "duration_ms": 2020.253
+      },
+      "relay_failure": {
+        "old_tunnel_id": "f315f2ad9fad3b84aa4597911da3db30",
+        "old_path": [
+          "fd1f5a571a74216ed7de384e6ab5d82e9e1d12761a01ca16ae61b3f977613dbe",
+          "d11b34484488f2830d25ea57761c213fb68096f6b2913ec01b03deb22882dd17",
+          "c78d5f581c6d12d07f32162e88bfdb7ceb8b49ba507726a2c015b9edb0e3639b",
+          "d93df664c85e04ee4b669e998a2bd19983fa2cfd478f564d3f9b6cfe0595cc5a"
+        ],
+        "victim_relay": "d11b34484488f2830d25ea57761c213fb68096f6b2913ec01b03deb22882dd17",
+        "recovery_success": true,
+        "new_tunnel_id": "48d326a31c8cdfd8bc92b1af2d6c019d",
+        "new_path": [
+          "fd1f5a571a74216ed7de384e6ab5d82e9e1d12761a01ca16ae61b3f977613dbe",
+          "c78d5f581c6d12d07f32162e88bfdb7ceb8b49ba507726a2c015b9edb0e3639b",
+          "b4c9ffcb678dbbf63303acbe20ac7998c6ede572c3d3538d9b6a458858d1f0ca",
+          "d93df664c85e04ee4b669e998a2bd19983fa2cfd478f564d3f9b6cfe0595cc5a"
+        ],
+        "recovery_duration_ms": 5085.673,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 3,
+      "wall_time_sec": 21.613
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "ring",
+      "converged": true,
+      "convergence_time_sec": 1.405,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "623926eee2338a6d27e4402a719e622e197f26bc4d5c5f61131cb1daa1368207",
+        "holders": [
+          "436ce16de7ecc28a25dbdd12d68fdbacb9c7825b8937d1173781e69d2266e2dc",
+          "70f8960a781328d5823af66c41538c8af6827f545a480321a42b79787d31bf66",
+          "6a312a81470e6582358e8aa7abc1469812bbebd9452c19dd78bca090ce615254"
+        ],
+        "victim": "6a312a81470e6582358e8aa7abc1469812bbebd9452c19dd78bca090ce615254",
+        "find_value_success": true,
+        "duration_ms": 14.15
+      },
+      "relay_failure": {
+        "old_tunnel_id": "3a83217247bec7bc62b62f1b88a88cde",
+        "old_path": [
+          "c8a39b94d19ca9c1e3604163d363d4abd655f75ca3e09417f765c76196aca74a",
+          "8901800526da7b8c42723be3a76f7334baea45b9049c9ef8d82fc16329814b35",
+          "8faf56c33df436149c33f108aac57511420cc89c9291f474f1f48208c960fe2b",
+          "a8d7e980689e9316ceb8a23f9e1de0c8373a0dc64b7b1691c0c2390184f06db6"
+        ],
+        "victim_relay": "8901800526da7b8c42723be3a76f7334baea45b9049c9ef8d82fc16329814b35",
+        "recovery_success": true,
+        "new_tunnel_id": "b425c32f78cb3a6a04139f2f8dd2ccfc",
+        "new_path": [
+          "c8a39b94d19ca9c1e3604163d363d4abd655f75ca3e09417f765c76196aca74a",
+          "8faf56c33df436149c33f108aac57511420cc89c9291f474f1f48208c960fe2b",
+          "e42fdb118de4b33800e491bafaa2d88a79b3867b09e79c3b963c7b2e6093a581",
+          "a8d7e980689e9316ceb8a23f9e1de0c8373a0dc64b7b1691c0c2390184f06db6"
+        ],
+        "recovery_duration_ms": 3082.645,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 4,
+      "wall_time_sec": 15.531
+    }
+  ],
+  "tree": [
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "tree",
+      "converged": true,
+      "convergence_time_sec": 1.928,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "66c19c32a60417e2a5c43defbf91c359e7c5557510fb9511b3417e3474f58e1c",
+        "holders": [
+          "65bb360fdf00ab8d96052eac3d395d66898a33b4267af3b84f6996c5d9fc85c3",
+          "6ef6be5c0ba8bf9288049fad4723f42e4f844b2ddbbbc7238d89fce5795b2a25",
+          "502849979af8dfa8eef1bde2515338efc6ba9429b876ff8ae24f76f171dc5d20"
+        ],
+        "victim": "502849979af8dfa8eef1bde2515338efc6ba9429b876ff8ae24f76f171dc5d20",
+        "find_value_success": true,
+        "duration_ms": 2033.04
+      },
+      "relay_failure": {
+        "old_tunnel_id": "5403162be5c966bad67e05e06734600c",
+        "old_path": [
+          "8aa6b2f7ca9d07217f9c7d44bf218493b6e4725f46e5d8d816f8fdd40b248a1e",
+          "b471778992a3facc532201481693f980bbc64f0dac6afe718070de53c2ceffd0",
+          "a448efcf5947140e19fb3af80a1716f4be0ccf94cb9bde694c130fcd722b4982",
+          "b87e747590e6f0c48fa9b143536e4ffe8c25f201642a6eb7e2bd992a8d85ca1f"
+        ],
+        "victim_relay": "b471778992a3facc532201481693f980bbc64f0dac6afe718070de53c2ceffd0",
+        "recovery_success": true,
+        "new_tunnel_id": "22e308f2fbf025e4c0eb2bcbe2ba16ae",
+        "new_path": [
+          "8aa6b2f7ca9d07217f9c7d44bf218493b6e4725f46e5d8d816f8fdd40b248a1e",
+          "a448efcf5947140e19fb3af80a1716f4be0ccf94cb9bde694c130fcd722b4982",
+          "85958f5394742b0663619738e36d52cd91ed1a964a0e8b641fc1a3fd2c67ca34",
+          "b87e747590e6f0c48fa9b143536e4ffe8c25f201642a6eb7e2bd992a8d85ca1f"
+        ],
+        "recovery_duration_ms": 5118.762,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 0,
+      "wall_time_sec": 28.172
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "tree",
+      "converged": true,
+      "convergence_time_sec": 2.84,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "3b3bf267f61337d43fc9518f90ff2da325d7cbab69fa0df0318ee4501b08a9b1",
+        "holders": [
+          "3501def64f271adc185104cf3442dc89b955c57b74ffb908b344f477ba9fa29a",
+          "38f60afc68efd2083106d90b3cb1ef5670ef66406fb11b1966884adf6ed146ac",
+          "2804c54b00c05098176ab42bb021d046d18cd5ceafebeb2f493cedea8dc42b08"
+        ],
+        "victim": "3501def64f271adc185104cf3442dc89b955c57b74ffb908b344f477ba9fa29a",
+        "find_value_success": true,
+        "duration_ms": 19.009
+      },
+      "relay_failure": {
+        "old_tunnel_id": "66ab4ffd8b72f366e73d68cfd3913c3f",
+        "old_path": [
+          "1434930c6acc802924d35a2990d8d4133c71ef067c4c6ddcea17f8f15ea7c205",
+          "d901d923ffb9323ae6de08002748092a0c1689c1e8bd633660edf9e83ee03b67",
+          "da8cbfbeb6b924730aa4446804fc7e3ded384467c94ab8dd8a5caf14aea6ba15",
+          "c0c471cf4100cc5c20a3e5f66f96476038e4299923b5aaa881cc66e2e70dae8a"
+        ],
+        "victim_relay": "d901d923ffb9323ae6de08002748092a0c1689c1e8bd633660edf9e83ee03b67",
+        "recovery_success": true,
+        "new_tunnel_id": "c5ad5c8c5f690fddeb13171b914ec1df",
+        "new_path": [
+          "1434930c6acc802924d35a2990d8d4133c71ef067c4c6ddcea17f8f15ea7c205",
+          "e8f2a30a108f9a8a9862580bc8e84e4b2ee9eb280ce614a02cbe0942b7114528",
+          "ed20b9e3e9f13235d2bf10712f72003ac5266341b73889d8fc19deaeb88f0eb5",
+          "c0c471cf4100cc5c20a3e5f66f96476038e4299923b5aaa881cc66e2e70dae8a"
+        ],
+        "recovery_duration_ms": 3073.413,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 1,
+      "wall_time_sec": 21.208
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "tree",
+      "converged": true,
+      "convergence_time_sec": 0.606,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "9f1a878abc8ac0ee49123b99f709e1f6ab27d70298d27482a436ab9f036fb459",
+        "holders": [
+          "dc3d3c9032494ad5a08d5ee1b60a59a82f311181ec5a2535d8fa6b6e58e75c8d",
+          "cc8d24ff844766ef656e94c818cd1abff2907141b6df7e5d3546bade66c0e706",
+          "ae7260c3e74a5f2e66b476a8391bddbb4f0e6536eaeac80693b5964920df155e"
+        ],
+        "victim": "dc3d3c9032494ad5a08d5ee1b60a59a82f311181ec5a2535d8fa6b6e58e75c8d",
+        "find_value_success": true,
+        "duration_ms": 10.635
+      },
+      "relay_failure": {
+        "old_tunnel_id": "19e3a89ec950994ecd9530a6f6380f71",
+        "old_path": [
+          "4f0ec56ab1ec9acf2a9534c192e52450007313be9c60363e364aeb6f38cd14da",
+          "5efe134d1f78c7adedd3a16583167db989248ff3ab511ad7cf0a66a4ec738392",
+          "40a9043d61c6f1d816a0e6605f27a45e002941832ba23f53376327735ceca27a",
+          "51ff544c82a3f597cacddc09504de47b100be1372016d8249bdacdb7e634a638"
+        ],
+        "victim_relay": "5efe134d1f78c7adedd3a16583167db989248ff3ab511ad7cf0a66a4ec738392",
+        "recovery_success": true,
+        "new_tunnel_id": "bf4b28e7267a51672e9d0e29c0ffa411",
+        "new_path": [
+          "4f0ec56ab1ec9acf2a9534c192e52450007313be9c60363e364aeb6f38cd14da",
+          "40a9043d61c6f1d816a0e6605f27a45e002941832ba23f53376327735ceca27a",
+          "493353a67681dd2f7db99f0087c98958f3dbae8affafc6d416aeb827674d74d0",
+          "51ff544c82a3f597cacddc09504de47b100be1372016d8249bdacdb7e634a638"
+        ],
+        "recovery_duration_ms": 3048.095,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 2,
+      "wall_time_sec": 12.013
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "tree",
+      "converged": true,
+      "convergence_time_sec": 1.871,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "5f758efd5c2fc28af5a5437ffbd14fbccf539aa3c593b772b9e964d8ca03fbc0",
+        "holders": [
+          "53db78539ea172231db10a0f5504713aa620cbaa70ba29ccd4a27905ba1619c1",
+          "6c6cf30f21f30510f232370f256d92c67e5e8490dc5d5b45e33a8d398a7ada97",
+          "5da26432a16c638e0911cfc980a0e7c29ccd7012777e82df3be1e9286a65f31d"
+        ],
+        "victim": "6c6cf30f21f30510f232370f256d92c67e5e8490dc5d5b45e33a8d398a7ada97",
+        "find_value_success": true,
+        "duration_ms": 4056.173
+      },
+      "relay_failure": {
+        "old_tunnel_id": "9808ee87a3a567c0693171342cf2d76f",
+        "old_path": [
+          "b7337977b1fb90aa32f72a3791862dfeb244e6b37d74754f5723c47aa4a8fd47",
+          "0ea67f12d1ff7dd1ae2ddeafa838202e9be7a6c50de54fd1ef52209461b009ba",
+          "08dd7c9155ed1f70471385613a1a4899a4d7f5fbdebf1f1de5d7c930d4bb290e",
+          "1f987f0d11e3742dcd36d7e19afff16b2a090be91b27c22acf06008b1e1fe8e5"
+        ],
+        "victim_relay": "0ea67f12d1ff7dd1ae2ddeafa838202e9be7a6c50de54fd1ef52209461b009ba",
+        "recovery_success": true,
+        "new_tunnel_id": "9e7d4a2c14f3893cdbaaa842f289dd39",
+        "new_path": [
+          "b7337977b1fb90aa32f72a3791862dfeb244e6b37d74754f5723c47aa4a8fd47",
+          "067fe650148fc5382ea8e4c1c44f705e59e75d67968729277ab66e5e22c0b575",
+          "3f9e2d05b6f7c00b7e0e0b6bafa4bfd5a1cb530d0e967d4d09f3f93bf7074558",
+          "1f987f0d11e3742dcd36d7e19afff16b2a090be91b27c22acf06008b1e1fe8e5"
+        ],
+        "recovery_duration_ms": 6165.561,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 3,
+      "wall_time_sec": 25.914
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "tree",
+      "converged": true,
+      "convergence_time_sec": 1.004,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "50feb4095d5687f3ef7370ca925ae8fdc9ec8860ed8b67b44b1a5dde2d521143",
+        "holders": [
+          "4034a1f87302a5fa44e493c44b0a73508407853eb2c70de2ade9d21e2768dc1d",
+          "109c17ac3b194e3aa60fa3e059d1cff7bb797cf9e6966791950df76b3a7e12ed",
+          "53de272cf839db0cc287fd21de1819746736129faa9c4ee420fa0b272d0ec4be"
+        ],
+        "victim": "109c17ac3b194e3aa60fa3e059d1cff7bb797cf9e6966791950df76b3a7e12ed",
+        "find_value_success": true,
+        "duration_ms": 12.215
+      },
+      "relay_failure": {
+        "old_tunnel_id": "3101763fb4abc8bf1f10b8b4daaab7d6",
+        "old_path": [
+          "4034a1f87302a5fa44e493c44b0a73508407853eb2c70de2ade9d21e2768dc1d",
+          "c726fb4adf0233d9cd8ee4f3e1765810ac374aa022a146a302eac40ddad7d9a2",
+          "e4164997de6458377fcd59f9a6ceb4193e33c9654f6bbbce3cbe156e42e47847",
+          "86f11906495f86714bf725de4799ddd0c3b51b1c32f300acce761052da472f9c"
+        ],
+        "victim_relay": "c726fb4adf0233d9cd8ee4f3e1765810ac374aa022a146a302eac40ddad7d9a2",
+        "recovery_success": true,
+        "new_tunnel_id": "e2dd272c9da49ee77dac9678bb9b40c0",
+        "new_path": [
+          "4034a1f87302a5fa44e493c44b0a73508407853eb2c70de2ade9d21e2768dc1d",
+          "e4164997de6458377fcd59f9a6ceb4193e33c9654f6bbbce3cbe156e42e47847",
+          "e50718bbedbd97750d31db4bd64c60e6a4d24dc5a70fcfbf8a2e6f22476af602",
+          "86f11906495f86714bf725de4799ddd0c3b51b1c32f300acce761052da472f9c"
+        ],
+        "recovery_duration_ms": 4087.623,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 4,
+      "wall_time_sec": 16.243
+    }
+  ],
+  "multi_seed": [
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "multi_seed",
+      "converged": true,
+      "convergence_time_sec": 0.712,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "4496fa23c1b019ed83b4239e5738f453bc6a632ce52c771d85351ec0440b1868",
+        "holders": [
+          "0ccbf215d153b29b2898856da023ee869a6761251564d3e9bc18d10b866c2de2",
+          "0d61972363dd55a354b9580ca0f44a0c410679045a34a954735c96cf7415416c",
+          "7832e2d9cde113f9de46d280d6996dcc2fc2e554a280c98d282a856b79aad5b0"
+        ],
+        "victim": "0d61972363dd55a354b9580ca0f44a0c410679045a34a954735c96cf7415416c",
+        "find_value_success": true,
+        "duration_ms": 2057.804
+      },
+      "relay_failure": {
+        "old_tunnel_id": "d5664b0705606d60b4648e0d6d5e1052",
+        "old_path": [
+          "ac23d738adebbb08a7b2167f06d1ee951f6814a39a093f0ee7da5ce3f5fd9aae",
+          "fd05ba2f792e65fe89fd4e233adcd22f633126182c7c08fc0590f11ea0d4f935",
+          "eea2f17273e77ca52bd6a77f6be204850b3d9a00edc0616956275729f7b460c2",
+          "f98d254d1aff84ef9ea7649c738168e45ae7f3f2bbfe14152e055b69e51f57df"
+        ],
+        "victim_relay": "fd05ba2f792e65fe89fd4e233adcd22f633126182c7c08fc0590f11ea0d4f935",
+        "recovery_success": true,
+        "new_tunnel_id": "eb01feb9dfa9e99f218eea015fd50820",
+        "new_path": [
+          "ac23d738adebbb08a7b2167f06d1ee951f6814a39a093f0ee7da5ce3f5fd9aae",
+          "eea2f17273e77ca52bd6a77f6be204850b3d9a00edc0616956275729f7b460c2",
+          "d87e0c3acf2c2942f956460e05b2c98333cfd48e82c4f5507bd9315373f6ea92",
+          "f98d254d1aff84ef9ea7649c738168e45ae7f3f2bbfe14152e055b69e51f57df"
+        ],
+        "recovery_duration_ms": 5073.413,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 0,
+      "wall_time_sec": 22.483
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "multi_seed",
+      "converged": true,
+      "convergence_time_sec": 0.732,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "a850029c5903ec44fc01bddfef12f68f456412ad2e83a4f5d95620f340e96b6d",
+        "holders": [
+          "e9a32e7ea860fa0424cd65dbd05174de78d00730e5bb88b3844e8d0154310813",
+          "e9841fa885fc06d8743eef6560bdb125c63979f29bfaad9a277ca60eee849ab1",
+          "95b9977f365e4bdf4d65dcd8fa3b56e146efd58f5eb78daa3c01a318168569b6"
+        ],
+        "victim": "95b9977f365e4bdf4d65dcd8fa3b56e146efd58f5eb78daa3c01a318168569b6",
+        "find_value_success": true,
+        "duration_ms": 25.573
+      },
+      "relay_failure": {
+        "old_tunnel_id": "10f071835f7e89498de639a3cae112cc",
+        "old_path": [
+          "f168a326638403fb28de5e09cab180bcf7c64503cd183915692b716787f5b7a9",
+          "3a15ef16aad9c53ecb884e4d31ddc0b77704f74f4173de5bfb52c6893e39e954",
+          "2ce3a5fde8a7762e54b658e79ff87b37201bf87e484a9724ffdd99dd67c02300",
+          "39297647c24a5eff5f87b201950a8b3dc9c36cff2cc81947f7693b7f5da97cb3"
+        ],
+        "victim_relay": "3a15ef16aad9c53ecb884e4d31ddc0b77704f74f4173de5bfb52c6893e39e954",
+        "recovery_success": true,
+        "new_tunnel_id": "91411b923a794ed37f431a8108f35dbb",
+        "new_path": [
+          "f168a326638403fb28de5e09cab180bcf7c64503cd183915692b716787f5b7a9",
+          "24772434e6c0914df29f3cc010f567d5c5063dbf5ffa1a97497dea8c054ad094",
+          "e9a32e7ea860fa0424cd65dbd05174de78d00730e5bb88b3844e8d0154310813",
+          "39297647c24a5eff5f87b201950a8b3dc9c36cff2cc81947f7693b7f5da97cb3"
+        ],
+        "recovery_duration_ms": 3117.199,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 1,
+      "wall_time_sec": 20.472
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "multi_seed",
+      "converged": true,
+      "convergence_time_sec": 0.741,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "c52cf5798c832bf8bf4dd538e2a86937cb440fcb291d403392eec12f1e691c86",
+        "holders": [
+          "cdbb455b1b64d40f0fa8c77893ae0c18b84569492644f08e4f41c5b2c617d24b",
+          "d3a2c4aa922e649441309b65809f0b7f5aa2815f9e8f7ba72d91cfb1c3382ad5",
+          "d7c525443f10e1e274733ac591195b21efb1fe950d7cccff3c061599d1dd3e66"
+        ],
+        "victim": "cdbb455b1b64d40f0fa8c77893ae0c18b84569492644f08e4f41c5b2c617d24b",
+        "find_value_success": true,
+        "duration_ms": 2060.522
+      },
+      "relay_failure": {
+        "old_tunnel_id": "9f7916f9a7295d6e90de42bd1480f655",
+        "old_path": [
+          "fdb260d0b5ee99d9505db0445c5f1fdc23c376f0990ab54dfc9782fbaad78d68",
+          "d3a2c4aa922e649441309b65809f0b7f5aa2815f9e8f7ba72d91cfb1c3382ad5",
+          "e311f7b0084486b642f456857d743e4747295790f6e447c87f78a57927cbf2ab",
+          "d7c525443f10e1e274733ac591195b21efb1fe950d7cccff3c061599d1dd3e66"
+        ],
+        "victim_relay": "d3a2c4aa922e649441309b65809f0b7f5aa2815f9e8f7ba72d91cfb1c3382ad5",
+        "recovery_success": true,
+        "new_tunnel_id": "61efc43164ac3b151392ef0a4e21cad0",
+        "new_path": [
+          "fdb260d0b5ee99d9505db0445c5f1fdc23c376f0990ab54dfc9782fbaad78d68",
+          "e311f7b0084486b642f456857d743e4747295790f6e447c87f78a57927cbf2ab",
+          "8a2a8d303eb37b5dd5a85015c40e5dc05ed60e0e8b350076cf7e6312cc82ceaf",
+          "d7c525443f10e1e274733ac591195b21efb1fe950d7cccff3c061599d1dd3e66"
+        ],
+        "recovery_duration_ms": 7103.186,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 2,
+      "wall_time_sec": 17.098
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "multi_seed",
+      "converged": true,
+      "convergence_time_sec": 0.746,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "79743ddd4157484ef7f4a9bfe6f20518b1838ce38dca71570549353ec4d62c41",
+        "holders": [
+          "5ee874cf54bdea87b4a78348b4c2db4a593a904605235b6edf933c1b657a4808",
+          "4a03f80ac0d5965c108f3a1804ad2942d595901b968a45aeaa3994f6e041e786",
+          "4c99f7ab71918d7c5c8f5ab5866c9b97b9fbb7d427e3fdc459da792f98c0dc9a"
+        ],
+        "victim": "4a03f80ac0d5965c108f3a1804ad2942d595901b968a45aeaa3994f6e041e786",
+        "find_value_success": true,
+        "duration_ms": 2065.046
+      },
+      "relay_failure": {
+        "old_tunnel_id": "308515be2466439d29e0d9f546f6ae2e",
+        "old_path": [
+          "89936b001a670e38e4d1e220dd90322e2b7b67f891a1c4333b2105ead9df5541",
+          "428ba83cc8892ba654f4a4db38187524d4a37ac75abdf278048db6f1bc600a35",
+          "438aa41f954f666d6e9511d5a35936765dfd75f302646e901ef685cc849c5a34",
+          "4c99f7ab71918d7c5c8f5ab5866c9b97b9fbb7d427e3fdc459da792f98c0dc9a"
+        ],
+        "victim_relay": "428ba83cc8892ba654f4a4db38187524d4a37ac75abdf278048db6f1bc600a35",
+        "recovery_success": true,
+        "new_tunnel_id": "ce349b0ce6599adba102b99e8fd03a80",
+        "new_path": [
+          "89936b001a670e38e4d1e220dd90322e2b7b67f891a1c4333b2105ead9df5541",
+          "438aa41f954f666d6e9511d5a35936765dfd75f302646e901ef685cc849c5a34",
+          "43de1204816f839778cbaa388b2edcd2b099c6dbbb13aae9f249bdcd5a270b03",
+          "4c99f7ab71918d7c5c8f5ab5866c9b97b9fbb7d427e3fdc459da792f98c0dc9a"
+        ],
+        "recovery_duration_ms": 6116.765,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 3,
+      "wall_time_sec": 24.049
+    },
+    {
+      "n": 15,
+      "k": 3,
+      "scheme": "multi_seed",
+      "converged": true,
+      "convergence_time_sec": 1.236,
+      "nondegenerate": {
+        "total_nodes": 15,
+        "nodes_below_n_minus_1": 15,
+        "pct_below_n_minus_1": 1.0,
+        "criteria_80pct_below_n_minus_1": true,
+        "total_lookups": 30,
+        "absent_before_lookups": 30,
+        "criteria_30_absent_lookups": true,
+        "lookups_with_intermediate": 30,
+        "criteria_all_have_intermediate": true,
+        "lookup_success_rate": 1.0
+      },
+      "bootstrap_offline_ok": true,
+      "holder_failure": {
+        "key_hex": "dea6b2618cc6630e94d20b8e3c60a28c5cc50caa3fe7c52eb18e5e254804e138",
+        "holders": [
+          "920b0f6d8e573d256081c83223891bb0f7b757c2301c5ac6fb212d5ee3ec1334",
+          "e2b2994adcf38bb4a363186d8c16327e99fb3cd2de87d131e04c5535f745f1c4",
+          "dc77e3124389bbec91273a590063a6023c1b05dc00673b09b20dcd4e2e29f56d"
+        ],
+        "victim": "dc77e3124389bbec91273a590063a6023c1b05dc00673b09b20dcd4e2e29f56d",
+        "find_value_success": true,
+        "duration_ms": 2032.886
+      },
+      "relay_failure": {
+        "old_tunnel_id": "24b2d42ff6b33dcca69eadb40ee88e98",
+        "old_path": [
+          "a2df9afb0db8e8a37469a57a41f9c8ef1d4acdad84c35ea9e33fd4323d3ec70f",
+          "a17db323b3271066d8dd9e0f898febbd86b297c4c30f070f772667482e1db7e7",
+          "aaa4c2089f239efb45869427d6ea26cead705d168d5738da3255df68245f3817",
+          "e2b2994adcf38bb4a363186d8c16327e99fb3cd2de87d131e04c5535f745f1c4"
+        ],
+        "victim_relay": "a17db323b3271066d8dd9e0f898febbd86b297c4c30f070f772667482e1db7e7",
+        "recovery_success": true,
+        "new_tunnel_id": "8f1d8bc8a819e84f78cc8400cdbb02dd",
+        "new_path": [
+          "a2df9afb0db8e8a37469a57a41f9c8ef1d4acdad84c35ea9e33fd4323d3ec70f",
+          "aaa4c2089f239efb45869427d6ea26cead705d168d5738da3255df68245f3817",
+          "8e32274e41ad96afda3cef7d3d41c015aa80f416dc0ee3ec93b97408f52b26dd",
+          "e2b2994adcf38bb4a363186d8c16327e99fb3cd2de87d131e04c5535f745f1c4"
+        ],
+        "recovery_duration_ms": 3073.024,
+        "delivery_verified": true
+      },
+      "errors": [],
+      "run_index": 4,
+      "wall_time_sec": 25.477
+    }
+  ]
+}

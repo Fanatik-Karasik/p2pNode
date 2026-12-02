@@ -1260,19 +1260,63 @@ class Node:
         return tunnel_id
 
     async def _auto_build_path(self, receiver_node_id: bytes) -> list[bytes]:
-        candidates = await self.lookup_node(receiver_node_id)
-        relays: list[bytes] = []
-        for c in candidates:
-            if c.node_id in (self.identity.node_id, receiver_node_id):
+        """Собирает путь через 2 живых релея. Все кандидаты проверяются
+        параллельным PING-ом, чтобы в путь не попал мёртвый узел."""
+        # Lookup плюс полный пул из routing table
+        lookup_result: list[Contact] = []
+        try:
+            lookup_result = await self.lookup_node(receiver_node_id)
+        except Exception as exc:
+            log.debug("auto_build_path: lookup failed: %s", exc)
+
+        seen: set[bytes] = set()
+        pool: list[Contact] = []
+        for c in lookup_result:
+            if c.node_id in seen or c.node_id in (
+                self.identity.node_id, receiver_node_id,
+            ):
                 continue
-            relays.append(c.node_id)
-            if len(relays) >= 2:
-                break
-        if len(relays) < 2:
+            seen.add(c.node_id)
+            pool.append(c)
+        for bucket in self.routing_table._buckets:
+            for c in bucket.get_contacts():
+                if c.node_id in seen or c.node_id in (
+                    self.identity.node_id, receiver_node_id,
+                ):
+                    continue
+                seen.add(c.node_id)
+                pool.append(c)
+
+        async def _check(c: Contact) -> Contact | None:
+            try:
+                await asyncio.wait_for(self.ping(c), timeout=1.0)
+                return c
+            except Exception:
+                return None
+
+        results = await asyncio.gather(
+            *(_check(c) for c in pool),
+            return_exceptions=True,
+        )
+        alive = [
+            c for c, ok in zip(pool, results)
+            if isinstance(ok, Contact)
+        ]
+        alive.sort(key=lambda c: xor_distance(receiver_node_id, c.node_id))
+
+        if len(alive) < 2:
             raise RuntimeError(
-                f"not enough relays for tunnel: found {len(relays)}, need 2"
+                f"not enough live relays for tunnel to "
+                f"{receiver_node_id.hex()[:8]}: "
+                f"found {len(alive)}, need 2"
             )
-        return [self.identity.node_id, *relays, receiver_node_id]
+
+        return [
+            self.identity.node_id,
+            alive[0].node_id,
+            alive[1].node_id,
+            receiver_node_id,
+        ]
 
     async def send_via_tunnel(
         self, tunnel_id: bytes, plaintext: bytes,
@@ -1381,8 +1425,9 @@ class Node:
         return False, new_id
 
     async def _reroute_tunnel(self, tunnel_id: bytes) -> bytes | None:
-        """Строит новый туннель к тому же получателю. Кандидаты
-        собираются из всей routing table и проверяются PING-ом."""
+        """Строит новый туннель к тому же получателю. Все кандидаты
+        проверяются параллельным PING-ом, чтобы в путь не попал мёртвый
+        узел (например, остановленный в предыдущем сценарии)."""
         t = self._tunnels.get(tunnel_id)
         if t is None or t.get("role") != "initiator":
             return None
@@ -1398,13 +1443,13 @@ class Node:
         except Exception:
             pass
 
-        # Принудительный lookup для актуализации DHT после падения
+        # 1. Lookup для актуализации после падения
         try:
             await self.lookup_node(receiver_id)
         except Exception as exc:
             log.debug("reroute: lookup failed: %s", exc)
 
-        # Полный пул: все известные контакты из routing table
+        # 2. Полный пул из routing table
         seen: set[bytes] = set()
         candidates: list[Contact] = []
         for bucket in self.routing_table._buckets:
@@ -1417,40 +1462,43 @@ class Node:
                 candidates.append(c)
 
         old_relays = set(old_path[1:-1])
+        candidates.sort(key=lambda c: (
+            c.node_id in old_relays,           # свежие — первыми
+            xor_distance(receiver_id, c.node_id),
+        ))
 
-        # 1) Приоритет — кандидаты вне старого пути (новые релеи)
-        fresh: list[bytes] = [
-            c.node_id for c in candidates if c.node_id not in old_relays
+        # 3. Параллельный PING всех кандидатов
+        async def _check(c: Contact) -> Contact | None:
+            try:
+                await asyncio.wait_for(self.ping(c), timeout=1.0)
+                return c
+            except Exception:
+                return None
+
+        results = await asyncio.gather(
+            *(_check(c) for c in candidates),
+            return_exceptions=True,
+        )
+        alive = [
+            c for c, ok in zip(candidates, results)
+            if isinstance(ok, Contact)
         ]
+        alive.sort(key=lambda c: xor_distance(receiver_id, c.node_id))
 
-        # 2) Если свежих меньше 2 — добираем из старого пути,
-        #    но только тех, кто реально отвечает на PING
-        if len(fresh) < 2:
-            for c in candidates:
-                if c.node_id in fresh:
-                    continue
-                try:
-                    await asyncio.wait_for(
-                        self.ping(c), timeout=1.5,
-                    )
-                except Exception:
-                    continue
-                fresh.append(c.node_id)
-                if len(fresh) >= 2:
-                    break
-
-        if len(fresh) < 2:
+        if len(alive) < 2:
             log.warning(
                 "reroute: not enough live candidates (%d) for tunnel "
-                "to %s; known=%s",
-                len(fresh), receiver_id.hex()[:8],
-                [c.node_id.hex()[:8] for c in candidates],
+                "to %s",
+                len(alive), receiver_id.hex()[:8],
             )
             return None
 
-        # Выбираем 2 ближайших к получателю — как в Kademlia
-        fresh.sort(key=lambda nid: xor_distance(receiver_id, nid))
-        new_path = [self.identity.node_id, fresh[0], fresh[1], receiver_id]
+        new_path = [
+            self.identity.node_id,
+            alive[0].node_id,
+            alive[1].node_id,
+            receiver_id,
+        ]
         try:
             return await self.build_tunnel(receiver_id, path=new_path)
         except Exception as exc:
